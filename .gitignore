@@ -1,0 +1,15 @@
+
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+
+
+**/node_modules/
+**/.angular/
+**/dist/
+
+
+**/.idea/
+**/.vscode/
+**/.clion/

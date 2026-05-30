@@ -1,0 +1,58 @@
+<div class="feedback-container">
+  <h2>Обратная связь</h2>
+  <p class="subtitle">Сообщение автоматически сохранится в PostgreSQL</p>
+
+  <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="userName">Ваше имя</label>
+      <input
+        id="userName"
+        type="text"
+        formControlName="userName"
+        placeholder="Иван Иванов"
+        [class.invalid]="feedbackForm.get('userName')?.invalid && feedbackForm.get('userName')?.touched">
+      <div class="error" *ngIf="feedbackForm.get('userName')?.invalid && feedbackForm.get('userName')?.touched">
+        Имя обязательно (не менее 2-х символов)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Электронная почта</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="example@mail.ru"
+        [class.invalid]="feedbackForm.get('email')?.invalid && feedbackForm.get('email')?.touched">
+      <div class="error" *ngIf="feedbackForm.get('email')?.invalid && feedbackForm.get('email')?.touched">
+        Введите корректный email
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Сообщение</label>
+      <textarea
+        id="message"
+        formControlName="message"
+        placeholder="Введите текст вашего сообщения..."
+        rows="5"
+        [class.invalid]="feedbackForm.get('message')?.invalid && feedbackForm.get('message')?.touched"></textarea>
+      <div class="error" *ngIf="feedbackForm.get('message')?.invalid && feedbackForm.get('message')?.touched">
+        Сообщение обязательно (не менее 5 символов)
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="feedbackForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Отправка...' : 'Отправить в базу' }}
+    </button>
+  </form>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+</div>
